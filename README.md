@@ -24,6 +24,7 @@ Symlink the skills you want into your agent's skills directory (e.g. `~/.claude/
 |------------------|----------------------------------------------------------|
 | `/commit`        | Stage all changes and commit with a detailed message     |
 | `/amend`         | Stage all changes and amend the previous commit          |
+| `/fold-commit`   | Fold changes into an earlier branch commit and push      |
 | `/push`          | Stage, commit, and push in one step                      |
 | `/rebase`        | Rebase a branch onto its base branch                     |
 | `/clean-commits` | Rewrite branch history into logical commits              |
