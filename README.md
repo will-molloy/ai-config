@@ -44,6 +44,12 @@ Symlink the skills you want into your agent's skills directory (e.g. `~/.claude/
 |------------------|----------------------------------------------------------|
 | `/mutation-test` | Run mutation testing to find test gaps                   |
 
+### Docs
+
+| Skill            | Description                                              |
+|------------------|----------------------------------------------------------|
+| `/adr`           | Write an ADR comparing options and recommending one      |
+
 ### Third-party
 
 | Skill repo                                   | Description                            |
