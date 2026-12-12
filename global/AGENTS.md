@@ -14,6 +14,7 @@
   Don't revert or overwrite them.
 - Open anything you write for others to read - PR descriptions, issues, comments, etc. -
   with a "🤖 Drafted by <agent>." line, e.g. "🤖 Drafted by Claude Code.".
+  Once I've reviewed it, change the line to "🤖 Drafted by <agent>, reviewed by my human.".
   Commit messages carry a Co-Authored-By trailer instead.
 - In Markdown, avoid packing many sentences onto one long physical line (~200 chars):
   prefer one sentence per line; short sentences can share a line.
