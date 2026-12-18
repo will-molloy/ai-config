@@ -1,7 +1,7 @@
 ---
 name: loop-ready-pr
 description: |
-  Loop a PR's automated reviews until it is ready for human review - agent review, CI and Sonar
+  Loop a PR's automated reviews until it is ready for human review - agent review and CI
   (whichever are enabled). Fixes valid findings, replies to and resolves threads, pushes, and re-runs
   until every source is clean on one head. Use when asked to "loop the PR", "get the PR green",
   "loop the review agent", or "keep going until the PR is green".
@@ -31,14 +31,15 @@ Detect each source on the PR before the first round. Skip a source that isn't en
 |---|---|---|---|
 | Agent review | An AI reviewer is set up on the repo, such as Copilot | Requesting its review (Copilot: `gh pr edit <PR> --add-reviewer @copilot`) | Its review of the head reports no open issues, and every one of its threads is resolved |
 | CI | Always | Each push | `gh pr checks <PR>` has nothing failing or pending |
-| Sonar | A check run named `SonarCloud Code Analysis` on the head | Each push | That check succeeds (title `Quality Gate passed`) |
+
+CI covers every check on the PR, including quality gates and static analysis.
 
 The commands below use Copilot as the review agent. Swap in the equivalent logins and commands for another one.
 
 ### Each round
 
 1. **Trigger.** After the round's push (or at the start), request a review from the review agent.
-   CI and Sonar re-run on the push by themselves.
+   CI re-runs on the push by itself.
 
 2. **Wait for every enabled source to report on the head.** Run one wait in the background
    with a 30-minute timeout, then wait for it to finish. A push changes the head, so a wait pinned
@@ -46,7 +47,7 @@ The commands below use Copilot as the review agent. Swap in the equivalent login
    - **Agent review:** a review by the agent whose `commit_id` starts with the head SHA
      (Copilot reviews as `copilot-pull-request-reviewer[bot]`).
      Thread replies you post appear as reviews under the user's login, so never count reviews.
-   - **CI and Sonar:** `gh pr checks <PR>` shows no pending checks.
+   - **CI:** `gh pr checks <PR>` shows no pending checks.
    - Silence is not a clean result. If a source never reports, say so and stop.
 
 3. **Read every finding.**
@@ -58,14 +59,13 @@ The commands below use Copilot as the review agent. Swap in the equivalent login
          --jq '.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved == false)'
        ```
      - The review body, for findings that have no thread (Copilot lists these as "previously missed issues").
-   - **CI:** the failing job's log, via `gh run view <run-id> --log-failed`.
-   - **Sonar:** annotations on any Sonar check run, and the `sonarqubecloud[bot]` PR comment:
+   - **CI:** for each failing check, the job's log (`gh run view <run-id> --log-failed`) or, for a check
+     with annotations such as a quality gate, its annotations:
      ```bash
-     gh api repos/OWNER/REPO/commits/<SHA>/check-runs -q '.check_runs[] | select(.name|test("Sonar")) | "\(.id) \(.name) \(.conclusion) \(.output.title)"'
+     gh api repos/OWNER/REPO/commits/<SHA>/check-runs -q '.check_runs[] | select(.conclusion == "failure") | "\(.id) \(.name) \(.output.title)"'
      gh api repos/OWNER/REPO/check-runs/<ID>/annotations -q '.[] | "\(.path):\(.start_line) \(.annotation_level) \(.message)"'
      ```
-     If the gate fails without annotations (coverage or duplication conditions), the comment links to the
-     SonarCloud summary. Say what failed and hold it for the user if the reason isn't in GitHub.
+     If a check fails and GitHub doesn't show why, say what failed and hold it for the user.
 
 4. **Triage each finding against the code.** Read the code it cites before deciding.
    - **Valid, clear fix:** fix it.
@@ -81,7 +81,7 @@ The commands below use Copilot as the review agent. Swap in the equivalent login
      (`https://github.com/OWNER/REPO/pull/<PR>/commits/<SHA>`), then resolve the thread.
    - **Agent thread, rejected:** reply with the reason, then resolve the thread.
    - **Held:** no reply, and leave the thread unresolved.
-   - **CI and Sonar:** nothing to reply to. The next run clears them.
+   - **CI:** nothing to reply to. The next run clears it.
 
 7. **Keep the PR description current** if a fix changes what the PR does.
    Read the body first and edit only the affected lines, so the user's edits survive.
