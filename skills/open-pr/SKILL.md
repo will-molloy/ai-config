@@ -67,6 +67,7 @@ The reviewer can read the code; the description tells them *what changed and why
 One list of bullets under "Proposed changes" (or whatever the repo template calls it). Sub-bullets are fine to group related detail under a top-level bullet - keep nesting to one level.
 
 For stacked PRs, describe only what THIS branch adds on top of the base - not what the base PR already did.
+Don't mention the stack itself - no "stacked on #N", "bottom of the stack", "merge in order" or "merge this first". The GitHub stack shows the order and parent.
 
 #### Notes
 

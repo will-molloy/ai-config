@@ -40,6 +40,13 @@
 - Clone repos to `~/Documents/Working/`. Create git worktrees there with a numeric
   suffix (e.g. `repo-name-2`), not under `.claude/worktrees/`.
 - Save screenshots to `~/Pictures/Screenshots/<YYYY>/` with a descriptive filename.
+- Treat the main session as the coordinator, and hand heavy work to subagents.
+  - Delegate work that needs builds, test loops, wide code search or many files, or that can run while we talk.
+    Its output then stays out of the main session's context.
+  - Do the rest in the main session: tasks under about five tool calls, decisions,
+    drafts I'll edit, and anything others will see (tickets, docs, PRs).
+  - Give agents running at the same time separate worktrees.
+  - Use a cheaper model for mechanical subagent work.
 
 # Tooling
 
@@ -58,6 +65,8 @@ hierarchies, and exhaustive pattern matching. Separate data from behaviour where
   discriminated unions for sum types, exhaustive switches over them.
 - Default types to closed; only open for extension when it's an intentional design choice.
 - Let the type system enforce constraints rather than runtime validation where possible.
+- Parse untyped input (wire strings, database codes, config) into domain types
+  once, at the boundary, and check its invariants there. Pass only the typed values inside it.
 - Doc comments state the contract. Don't restate the implementation, so the doc stays true
   when it changes.
 
@@ -74,6 +83,8 @@ hierarchies, and exhaustive pattern matching. Separate data from behaviour where
 
 - Work on branches and open a draft PR. Never commit directly to main.
 - Commit often in logical chunks.
+- In a PR stack, put a refactor below the feature work it simplifies, even when the refactor comes up later.
+  Feature code then uses the new shape from the start, and reviewers don't read code that a later PR rewrites.
 - Use imperative mood for commit messages and PR titles/descriptions.
 - Branch names: lowercase, ticket-prefixed, no `feature/` prefix (e.g. `ticket-123-short-description`).
 - Keep PR/commit descriptions terse - state what changed, don't restate the ticket's background or problem description; the reviewer can read the ticket.

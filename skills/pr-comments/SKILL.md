@@ -67,9 +67,14 @@ Given a PR number (passed as `$ARGUMENTS`, or inferred from the current branch),
    - Interactive checkboxes so the user can tick off comments as they address them
    - A progress counter (e.g. "2 / 7 done") that updates as items are checked
 
-6. **Work through tasks.** Use `AskUserQuestion` if unsure how the user wants to handle a specific comment. For code changes, make the fix. For questions/discussion, draft a reply for the user to review.
+6. **Stop and discuss.** After presenting the list, wait for the user to say how to handle each comment.
+   Don't change code, commit or push until they have agreed the approach for that comment.
+
+7. **Work through the agreed tasks.** Make only the fixes the user agreed to.
+   For questions and discussion, draft a reply for the user to review.
 
 ### Rules
+- Never act on a comment before the user has discussed and agreed how to handle it
 - Include ALL unresolved comments — both human and bot reviewers
 - Never reply to reviewers on the user's behalf — draft replies and let the user post them
 - Don't address already-resolved threads

@@ -44,8 +44,8 @@ Stage ALL changes and create a NEW commit with a detailed message.
      ```
 
 ### Commit message conventions
-- Imperative mood ("Add X", "Fix Y", not "Added X", "Fixed Y")
-- Ticket ID with no brackets: `PROJ-123 Description`, not `[PROJ-123] Description`
+- Imperative mood ("Add X", "Fix Y")
+- Ticket ID with no brackets: `PROJ-123 Description`
 - Short subject line; put detail in the body after a blank line
 - Describe the diff as a snapshot - what the code looks like now, not the
   incremental steps taken to get there. If you added tests then renamed a helper
