@@ -76,6 +76,8 @@ hierarchies, and exhaustive pattern matching. Separate data from behaviour where
 
 - Work on branches and open a draft PR. Never commit directly to main.
 - Commit often in logical chunks.
+- In a PR stack, put a refactor below the feature work it simplifies, even when the refactor comes up later.
+  Feature code then uses the new shape from the start, and reviewers don't read code that a later PR rewrites.
 - Use imperative mood for commit messages and PR titles/descriptions.
 - Branch names: lowercase, ticket-prefixed, no `feature/` prefix (e.g. `ticket-123-short-description`).
 - Keep PR/commit descriptions terse - state what changed, don't restate the ticket's background or problem description; the reviewer can read the ticket.
