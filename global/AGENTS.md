@@ -40,6 +40,13 @@
 - Clone repos to `~/Documents/Working/`. Create git worktrees there with a numeric
   suffix (e.g. `repo-name-2`), not under `.claude/worktrees/`.
 - Save screenshots to `~/Pictures/Screenshots/<YYYY>/` with a descriptive filename.
+- Treat the main session as the coordinator, and hand heavy work to subagents.
+  - Delegate work that needs builds, test loops, wide code search or many files, or that can run while we talk.
+    Its output then stays out of the main session's context.
+  - Do the rest in the main session: tasks under about five tool calls, decisions,
+    drafts I'll edit, and anything others will see (tickets, docs, PRs).
+  - Give agents running at the same time separate worktrees.
+  - Use a cheaper model for mechanical subagent work.
 
 # Tooling
 
