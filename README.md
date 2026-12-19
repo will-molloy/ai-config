@@ -27,7 +27,7 @@ Symlink the skills you want into your agent's skills directory (e.g. `~/.claude/
 | `/fold-commit`   | Fold changes into an earlier branch commit and push      |
 | `/push`          | Stage, commit, and push in one step                      |
 | `/rebase`        | Rebase a branch onto its base branch                     |
-| `/clean-commits` | Rewrite branch history into logical commits              |
+| `/clean-commits` | Rewrite branch history into incremental commits          |
 
 ### Pull Requests
 
@@ -38,6 +38,12 @@ Symlink the skills you want into your agent's skills directory (e.g. `~/.claude/
 | `/loop-ready-pr` | Loop agent review and CI until the PR is green           |
 | `/pr-comments`   | Review unresolved PR comments and create a task list     |
 | `/check-review`  | Sanity-check your PR review for wrong claims and misses  |
+
+### Code
+
+| Skill            | Description                                              |
+|------------------|----------------------------------------------------------|
+| `/simplify`      | Pass over the diff for simplifications that cut net code |
 
 ### Testing
 
@@ -50,6 +56,8 @@ Symlink the skills you want into your agent's skills directory (e.g. `~/.claude/
 | Skill            | Description                                              |
 |------------------|----------------------------------------------------------|
 | `/adr`           | Write an ADR comparing options and recommending one      |
+| `/api-docs`      | Pass over the diff for API naming and inline docs        |
+| `/handoff`       | Write a handoff prompt for another agent                 |
 
 ### Third-party
 
