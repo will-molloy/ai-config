@@ -1,9 +1,9 @@
 ---
 name: clean-commits
 description: |
-  Rewrite branch history into logical commits for a clean merge.
+  Rewrite branch history into incremental, reviewable commits for a clean merge.
   Use when asked to "clean commits", "clean up commits", "rewrite history",
-  "organize commits", or "tidy up the branch".
+  "organize commits", "tidy up the branch", or "break this into incremental commits".
 allowed-tools:
   - Bash
   - Read
@@ -12,7 +12,7 @@ allowed-tools:
 ## Instructions
 
 1. **Read and follow** the commit conventions in `~/.claude/skills/commit/SKILL.md`.
-2. Rewrite the current branch's commits into logical, atomic chunks against the base branch.
+2. Rewrite the current branch's commits into a stack of incremental commits against the base branch.
 
 ### Steps
 
@@ -24,11 +24,11 @@ allowed-tools:
    fi
    ```
 
-2. **Read the PR description to understand the intended structure:**
+2. **Read the PR description, if a PR exists, to understand the intended structure:**
    ```bash
    gh pr view --json body --jq '.body'
    ```
-   The PR description's Changes and Refactoring sections define the logical
+   The PR description's Changes and Refactoring sections suggest the logical
    groupings. Each section or distinct bullet group is a candidate commit.
    Refactoring that is unrelated to the main feature should be a separate commit.
 
@@ -39,20 +39,20 @@ allowed-tools:
    git diff "origin/$base..HEAD" --stat
    git diff "origin/$base..HEAD"
    ```
-   Read the ENTIRE diff. Map each changed file to a commit group based on
-   the PR description structure.
+   Read the ENTIRE diff. Map each change to a commit group.
 
 4. **Plan the commits:**
-   Use the PR description sections as the primary guide. Each commit should:
-   - Correspond to a logical group from the description
-   - Build on its own (no forward references)
+   Stack the commits so each one ships an increment of working functionality
+   that a reviewer can read on its own. Each commit should:
+   - Build on the commits before it (no forward references)
    - Include tests alongside the code they test
+   - Map to a group from the PR description, where one exists
 
-   Prefer more granular commits over fewer large ones. A typical split:
-   refactoring first, then database layer, then each service/domain area
-   that was changed. Don't collapse separate bullet groups into one commit
-   just because they're in the same PR section - if the description lists
-   them separately, they're likely separate commits.
+   Size commits between the extremes - no trivial commits, and no mega commit.
+   A typical split: refactoring first, then the data layer, then each
+   service/domain area that was changed. Don't collapse separate bullet groups
+   into one commit just because they're in the same PR section - if the
+   description lists them separately, they're likely separate commits.
 
 5. **Save old HEAD and soft reset:**
    ```bash
