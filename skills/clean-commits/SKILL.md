@@ -122,7 +122,7 @@ Use `/amend` instead when the only change belongs in the last commit and nothing
     git push --force-with-lease --no-verify
     ```
     Push every branch `--update-refs` moved as well. Update each affected PR description
-    to cover only what its branch adds (follow `/update-pr`).
+    to cover only what its branch adds (follow `/open-pr`).
 
 ### Rules
 - Never rewrite main/master or commits already on the base branch

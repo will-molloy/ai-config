@@ -1,8 +1,8 @@
 ---
 name: open-pr
 description: |
-  Create a draft PR for the current branch. Commits, pushes, and opens the PR.
-  Use when asked to "open PR", "create PR", "raise PR", or "draft PR".
+  Open a draft PR for the current branch, or update its existing PR. Commits, pushes, and writes the description.
+  Use when asked to "open PR", "create PR", "raise PR", "draft PR", "update PR", "update PR description", or "refresh PR".
 allowed-tools:
   - Bash
   - Read
@@ -11,40 +11,40 @@ allowed-tools:
 
 ## Instructions
 
-Create a draft PR for the current branch.
+Open a draft PR for the current branch, or update the branch's PR if it already has one.
 
 ### Input
 
-`$ARGUMENTS` is optional and may contain the ticket ID (e.g. `PROJ-123`). If not provided, infer it from the branch name.
+`$ARGUMENTS` is optional and may contain the ticket ID (e.g. `PROJ-123`) or a PR number. If not provided, infer the ticket from the branch name.
 
 ### Steps
 
-1. **Check state:**
+1. **Check state and find any existing PR:**
    ```bash
    git status --short
-   git log --oneline origin/main..HEAD
+   gh pr view --json number,body,baseRefName 2>/dev/null
+   base=$(gh pr view --json baseRefName --jq '.baseRefName' 2>/dev/null || echo "main")
+   git log --oneline "origin/$base..HEAD"
    ```
 
-2. **Commit if needed:** If there are uncommitted changes, stage and commit them with the ticket prefix.
+2. **Commit if needed:** If there are uncommitted changes, stage and commit them with the ticket prefix, following `/commit`.
 
 3. **Push:**
    ```bash
    git push -u origin HEAD --no-verify
    ```
 
-4. **Check for PR template:**
-   ```bash
-   cat .github/PULL_REQUEST_TEMPLATE.md 2>/dev/null
-   ```
-   If a template exists, use it. Otherwise use the fallback format below.
-
-5. **Create draft PR:**
-   ```bash
-   gh pr create --draft --title "TICKET-ID Description" --body "$(cat <<'EOF'
-   ...
-   EOF
-   )"
-   ```
+4. **Write the description:**
+   - **New PR:** use `.github/PULL_REQUEST_TEMPLATE.md` if it exists, otherwise the fallback format below.
+     ```bash
+     gh pr create --draft --title "TICKET-ID Description" --body-file <file>
+     ```
+   - **Existing PR:** the fetched body is the source of truth, since the user may have edited it.
+     Update only the Proposed changes and Notes sections to match the branch, and keep everything else exactly as it is
+     (GIFs, ticket and spec links, checkboxes, review sections, a "reviewed by my human" opening line).
+     ```bash
+     gh pr edit <number> --body-file <file>
+     ```
 
 ### PR conventions
 - Always create as **draft** (`--draft`)
@@ -91,8 +91,8 @@ Ticket: <link to ticket>
 ```
 
 ### Rules
-- Before creating a PR, grep for TODO comments referencing the current ticket (e.g. `TODO.*PROJ-XXXXX`) and resolve them. TODOs referencing other tickets are fine to leave.
-- When pushing to a branch with an open PR, update the PR description to reflect the latest changes (follow the same PR conventions above)
+- Before creating or updating a PR, grep for TODO comments referencing the current ticket (e.g. `TODO.*PROJ-XXXXX`) and resolve them. TODOs referencing other tickets are fine to leave.
+- When updating a stacked PR, also update the PRs above it if their descriptions mention the change
 - Return the PR URL, then run /loop-ready-pr on the PR
 - After /loop-ready-pr finishes, mention /review, /clean-commits and /pr-comments as optional next steps
 - Never push to main/master
