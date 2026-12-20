@@ -1,11 +1,11 @@
 ---
-name: simplify
+name: simplify-code
 description: |
   Pass over the current diff for simplifications that cut net code.
-  Use when asked to "simplify", "simplify the diff", or "cut code".
+  Use when asked to "simplify-code", "simplify the code", "simplify the diff", or "cut code".
 ---
 
-# Simplify
+# Simplify code
 
 Pass over the diff and apply simplifications that leave less code than before.
 

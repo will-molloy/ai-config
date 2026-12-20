@@ -42,7 +42,7 @@ Symlink the skills you want into your agent's skills directory (e.g. `~/.claude/
 
 | Skill            | Description                                              |
 |------------------|----------------------------------------------------------|
-| `/simplify`      | Pass over the diff for simplifications that cut net code |
+| `/simplify-code` | Pass over the diff for simplifications that cut net code |
 
 ### Testing
 
