@@ -26,7 +26,7 @@ Symlink the skills you want into your agent's skills directory (e.g. `~/.claude/
 | `/amend`         | Stage all changes and amend the previous commit          |
 | `/push`          | Stage, commit, and push in one step                      |
 | `/rebase`        | Rebase a branch onto its base branch                     |
-| `/clean-commits` | Rewrite history into incremental commits or a PR stack  |
+| `/clean-commits` | Rewrite history into incremental commits or a PR stack   |
 
 ### Pull Requests
 
@@ -56,6 +56,11 @@ Symlink the skills you want into your agent's skills directory (e.g. `~/.claude/
 |------------------|----------------------------------------------------------|
 | `/adr`           | Write an ADR comparing options and recommending one      |
 | `/api-docs`      | Pass over the diff for API naming and inline docs        |
+
+### Agents
+
+| Skill            | Description                                              |
+|------------------|----------------------------------------------------------|
 | `/handoff`       | Write a handoff prompt for another agent                 |
 
 ### Third-party
