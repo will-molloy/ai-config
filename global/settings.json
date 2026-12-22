@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(//**/.claude/settings*.json)",
+      "Bash(gh pr merge *)",
+      "Bash(gh stack merge *)",
+      "Bash(gh api*pulls/*/merge*)",
+      "Bash(gh api*-X *rulesets*)",
+      "Bash(gh api*rulesets*-X *)",
+      "Bash(gh api*--method *rulesets*)",
+      "Bash(gh api*rulesets*--method *)",
+      "Bash(gh api*rulesets*--input *)",
+      "Bash(gh api*-X *protection*)",
+      "Bash(gh api*protection*-X *)",
+      "Bash(gh api*--method *protection*)",
+      "Bash(gh api*protection*--method *)",
+      "Bash(gh api*protection*--input *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh stack merge *)",
+      "PowerShell(gh api*pulls/*/merge*)",
+      "PowerShell(gh api*-X *rulesets*)",
+      "PowerShell(gh api*rulesets*-X *)",
+      "PowerShell(gh api*--method *rulesets*)",
+      "PowerShell(gh api*rulesets*--method *)",
+      "PowerShell(gh api*rulesets*--input *)",
+      "PowerShell(gh api*-X *protection*)",
+      "PowerShell(gh api*protection*-X *)",
+      "PowerShell(gh api*--method *protection*)",
+      "PowerShell(gh api*protection*--method *)",
+      "PowerShell(gh api*protection*--input *)"
+    ]
+  }
+}

@@ -12,6 +12,9 @@ Copy `global/AGENTS.md` into your agent's config directory (e.g. `~/.claude/CLAU
 
 (Optional) Fill in the Tech and Domain sections with a high-level description that applies globally (project-specific details belong in each repo's own config).
 
+Merge the `permissions` block of `global/settings.json` into `~/.claude/settings.json`.
+Claude Code then asks before it merges a PR, changes a GitHub ruleset or branch protection, or edits its own settings.
+
 ## Skills
 
 ### Install
